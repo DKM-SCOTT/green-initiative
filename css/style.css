@@ -1,0 +1,290 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+}
+
+
+header.banner {
+    background: url('../images/banner.jpg') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    max-height: 500px; 
+    position: relative;
+    background-size: cover; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden; 
+}
+
+header.banner h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+header.banner p {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+
+nav {
+    background: #2a7f62;
+}
+
+nav ul.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul.menu li {
+    position: relative;
+}
+
+nav ul.menu li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+nav ul.menu li:hover {
+    background: #1e5d45;
+}
+
+
+nav ul.menu li.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+nav ul.menu .dropdown-content {
+    display: none;
+    position: absolute;
+    background: #1e5d45;
+    top: 50px;
+    min-width: 150px;
+    z-index: 10;
+    border-radius: 0 0 5px 5px;
+}
+
+nav ul.menu .dropdown-content li a {
+    padding: 10px 15px;
+    color: white;
+    display: block;
+}
+
+nav ul.menu .dropdown-content li a:hover {
+    background: #145236;
+}
+
+
+main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2a7f62;
+}
+
+
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.grid div {
+    width: 250px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.grid div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.grid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: #2a7f62;
+    color: white;
+}
+
+table tr:hover {
+    background: #f1f1f1;
+}
+
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form button {
+    background: #2a7f62;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background: #1e5d45;
+}
+
+
+button {
+    background: #2a7f62;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #1e5d45;
+}
+
+
+footer {
+    background: #2a7f62;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+
+@media (max-width: 768px) {
+    nav ul.menu {
+        flex-direction: column;
+        display: flex;
+    }
+    nav ul.menu li {
+        width: 100%;
+    }
+    .grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .grid div {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    header.banner h1 {
+        font-size: 2rem;
+    }
+    header.banner p {
+        font-size: 1rem;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    background: #2a7f62;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul.menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav ul.menu.show {
+        display: flex;
+    }
+
+    nav ul.menu li {
+        width: 100%;
+    }
+
+    nav ul.menu .dropdown-content {
+        position: relative;
+        top: 0;
+        border-radius: 0;
+    }
+}
+
+.dropdown-content.show {
+    display: block !important;
+}
